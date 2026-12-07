@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --background: var(--black);
+  --white: oklch(1 0 0);
+  --black: oklch(0 0 0);
+  --pink: oklch(0.6535 0.2419 9.27);
+  --gray: oklch(0.6434 0 0);
+
+  --font: var(--font-ubuntu);
+}
+
+@utility cornerShape {
+  @supports (corner-shape: bevel) {
+    border-radius: 50px 0;
+    corner-top-left-shape: bevel;
+    corner-bottom-right-shape: bevel;
+    border-color: var(--pink);
+    transistion: all 1s linear;
+  }
+}
+
+@layer components {
+  * {
+    color: var(--white);
+  }
+  h1 {
+    font-family: var(--font);
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 7.5%;
+    line-height: 2rem;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-family: var(--font);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2%;
+    line-height: 2rem;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: var(--font);
+    font-size: 1.125rem;
+    font-weight: bold;
+    line-height: 2rem;
+    letter-spacing: 2%;
+  }
+  h4 {
+    font-family: var(--font);
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+  p {
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 2%;
+  }
+  .ghost {
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 2rem;
+  }
+  .input {
+    @apply outline-(--white) bg-(--black) outline text-sm p-3 focus:font-semibold focus:outline-(--pink) focus:text-(--black) focus:outline-3 focus:bg-(--gray) text-gray-50;
+  }
+
+  /*Genereret Af AI*/
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+    -webkit-text-fill-color: #fff !important;
+    caret-color: #fff;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-border-header: oklch(0.6535 0.2419 9.27);
+  --color-footer-bg: oklch(0 0 0);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  --font-body: var(--font-ubuntu);
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1rem, 1fr)
+    [content-start] minmax(0, 40rem)
+    [center] minmax(0, 40rem)
+    [content-end] minmax(1rem, 1fr)
+    [full-end];
+  > * {
+    grid-column: full;
+  }
+}
+
+.embla {
+  --slide-spacing: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+}
+
+@media (min-width: 768px) {
+  .embla__slide {
+    flex-basis: 50%;
+  }
+}
+
+.embla__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.embla__buttons {
+  display: contents;
+}
+
+.embla__button--prev {
+  order: -1;
+}
+.embla__button--next {
+  order: 1;
+}
+
+.embla__button {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  background: var(--pink);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.embla__button--disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.embla__button__svg {
+  width: 35%;
+  height: 35%;
+}
+
+.embla__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.embla__dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0;
+  border: 0;
+  padding: 0;
+  background: var(--white);
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.embla__dot--selected {
+  background: var(--pink);
+  opacity: 1;
+}
