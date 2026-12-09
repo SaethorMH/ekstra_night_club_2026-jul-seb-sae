@@ -15,6 +15,46 @@ export interface Reservation {
   date: string;
 }
 
+export interface FormatedDate {
+  iso: string;
+  date: number;
+  monthNum: number;
+  monthText: string;
+  hour: number;
+  minute: string;
+}
+export const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+function convert(n: number | string): string {
+  return String(n).padStart(2, "0");
+}
+export function FormattingDate(d: string) {
+  const currDate = new Date(d);
+
+  const newDate: FormatedDate = {
+    iso: d,
+    date: currDate.getDate(),
+    monthNum: currDate.getMonth(),
+    monthText: MONTHS[currDate.getMonth()],
+    hour: currDate.getHours(),
+    minute: convert(currDate.getMinutes()),
+  };
+
+  return newDate;
+}
+
 // AI genreret, prompt'et med billede af bordopsætning
 export const tables: Table[] = [
   {
