@@ -79,7 +79,7 @@ export default function BookingForm({
       return;
     }
 
-    // success: clear everything
+   
     setNameErrors([]);
     setEmailErrors([]);
     setTableErrors([]);
