@@ -58,6 +58,11 @@ export async function getOneEvent(slug: string) {
   const data = await response.json();
   return data;
 }
+export async function getOneEventById(id: number) {
+  const response = await fetch(API_URL + "events/" + id);
+  const data = await response.json();
+  return data;
+}
 export async function getComments(id: number = 1) {
   const response = await fetch(API_URL + "comments?eventId=" + id);
   const data = await response.json();
@@ -76,6 +81,11 @@ export async function getNewsletters() {
 
 export async function getGallery() {
   const response = await fetch(API_URL + "gallery");
+  const data = await response.json();
+  return data;
+}
+export async function getAllReservations() {
+  const response = await fetch(API_URL + "reservations");
   const data = await response.json();
   return data;
 }
@@ -113,6 +123,12 @@ export async function postComment(comment: {
   }
   return response.ok;
 }
+export async function getAllContact() {
+  const response = await fetch(API_URL + "contact_messages");
+  const data = await response.json();
+  return data;
+}
+
 export async function postContact(contact: {
   name: string;
   content: string;
