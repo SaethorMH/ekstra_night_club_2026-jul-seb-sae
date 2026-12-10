@@ -7,7 +7,7 @@ export function rNumber(rMax: number) {
 const rImage = rNumber(2);
 export default function Hero() {
   return (
-    <article className="  grid grid-cols-subgrid col-[full] grid-rows-1 -order-1">
+    <article className="  grid grid-cols-subgrid col-[full] grid-rows-1 h-[calc(100vh-10rem)] overflow-hidden -order-1">
       <Animation>
         <div className=" col-[full] row-1 z-1 bg-(--black) opacity-70 "></div>
         <Image
@@ -15,14 +15,14 @@ export default function Hero() {
           width={1920}
           height={900}
           alt="headerimage"
-          className="col-[full] row-1 hidden @3xl:block h-screen object-cover"
+          className="col-[full] row-1 hidden @3xl:block h-[calc(100vh-20rem)] object-cover"
         />
         <Image
           src={`/assets/background_images/header_bg_` + rImage + `.jpg`}
           width={1920}
           height={900}
           alt="headerimage"
-          className="@3xl:hidden col-[full] row-1 h-screen object-cover"
+          className="@3xl:hidden col-[full] row-1 h-[calc(100vh-20rem)]- object-cover"
         />
       </Animation>
       <HeroContent />
