@@ -37,7 +37,7 @@ export const MONTHS = [
   "November",
   "December",
 ];
-function convert(n: number | string): string {
+export function convert(n: number | string): string {
   return String(n).padStart(2, "0");
 }
 export function FormattingDate(d: string) {
@@ -55,7 +55,6 @@ export function FormattingDate(d: string) {
   return newDate;
 }
 
-// AI genreret, prompt'et med billede af bordopsætning
 export const tables: Table[] = [
   {
     tableId: "1",
