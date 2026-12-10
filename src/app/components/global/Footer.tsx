@@ -16,11 +16,14 @@ export default function Footer() {
               <p>Kompagnistræde 278</p>
               <p>1265 Købehavn K</p>
               <h4 className=" mt-3 text-(--pink)">Opening Hours</h4>
-              <p>WED - THU: 10:30 PM TO 3 AM </p>
-              <p>SAT - SUN: 11 PM TO 5 AM</p>
+              <p>WED - THU: 22:30 - 03:00 </p>
+              <p>
+                FRI: <span className="px-6">  </span>Closed{" "}
+              </p>
+              <p>SAT - SUN: 23:00 - 05:00</p>
             </div>
 
-            <section className=" @max-3xl:hidden @3xl:mx-auto grid grid-cols-[auto_1fr] gap-7 ">
+            <section className=" @max-3xl:hidden @3xl:mx-auto grid grid-cols-[auto_1fr] gap-8 ">
               <h4 className="uppercase text-(--pink)">news</h4>
               <div className="grid col-span-2 grid-cols-subgrid ">
                 <Image src="/assets/content/recent_post1.jpg" width={120} height={120} alt="newsimg1" />
