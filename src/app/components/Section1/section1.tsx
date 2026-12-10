@@ -38,22 +38,22 @@ function Hover({
           transition={{ duration: 0.2 }}
           className="absolute inset-0 bg-(--black) border-y-2 border-border-header "
         >
-          <motion.div
+       {/*    <motion.div
             variants={{
               initial: { x: -20, opacity: 0 },
               hovering: { x: 0, opacity: 1 },
             }}
             transition={{ duration: 0.2 }}
-          ></motion.div>
-
-          <motion.div
+          ></motion.div> */}
+ 
+         {/*  <motion.div
             className="absolute bottom-0 right-0"
             variants={{
               initial: { x: 20, opacity: 0 },
               hovering: { x: 0, opacity: 1 },
             }}
             transition={{ duration: 0.2 }}
-          ></motion.div>
+          ></motion.div>   */}
 
           <motion.div
             variants={{

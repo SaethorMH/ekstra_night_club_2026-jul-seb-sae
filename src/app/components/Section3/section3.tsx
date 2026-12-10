@@ -3,6 +3,7 @@ import Image from "next/image";
 import SectionTitle from "../global/SectionTitle";
 import * as motion from "motion/react-client";
 import Modalbox from "./modalbox";
+import "./gallery.css"
 
 export interface Asset {
   url: string;
@@ -17,16 +18,7 @@ export interface Gallery {
   description: string;
 }
 
-/* Lavet af AI */
-const spans = [
-  "col-span-3",
-  "col-span-3",
-  "col-span-4",
-  "col-span-2",
-  "col-span-3",
-  "col-span-5",
-  "col-span-4",
-];
+
 export default async function Section3() {
   const gallery = await getGallery();
 
@@ -42,25 +34,15 @@ export default async function Section3() {
     cornerBottomRightShape: "bevel",
   };
 
-  /* Sectionen med grid-cols-12,grid-rows-2 h-150, spans-length ${spans[i]} er lavet af AI */
+ 
   return (
     <section className="col-[full] grid grid-cols-subgrid py-20">
       <SectionTitle title="Night club Gallery" />
       <div className="@container col-[full]">
-        <section className="grid grid-cols-1 h-300 m-5 @3xl:grid @3xl:grid-cols-12  @3xl:grid-rows-2 gap-1 @3xl:h-150 p-2 ">
-          {gallery.slice(0, spans.length).map((g: Gallery, i: number) => (
-            <motion.section
-              key={g.id}
-              className={`relative overflow-hidden ${spans[i]}`}
-              initial="initial"
-              whileHover="hovering"
-              whileInView="inview"
-              viewport={{ once: true }}
-            >
-              <button
-                command="show-modal"
-                commandfor={`modal-${g.id}`}
-              ></button>
+        <section className="gallery">
+          {gallery.slice(0, 7).map((g: Gallery) => (
+            <motion.section key={g.id} className="gallery-grid relative overflow-hidden" initial="initial" whileHover="hovering" whileInView="inview" viewport={{ once: true }}>
+              <button command="show-modal" commandfor={`modal-${g.id}`}></button>
 
               <motion.div
                 variants={{
@@ -70,12 +52,7 @@ export default async function Section3() {
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="absolute inset-0"
               >
-                <Image
-                  src={g.asset.url}
-                  alt={g.asset.alt}
-                  fill
-                  className="object-cover"
-                />
+                <Image src={g.asset.url} alt={g.asset.alt} height={g.asset.height} width={g.asset.width} className="object-cover w-full h-full" />
               </motion.div>
               <motion.div
                 variants={{
@@ -92,10 +69,7 @@ export default async function Section3() {
                   }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div
-                    style={CornerShapeLeftTop}
-                    className=" size-20 rotate-180 "
-                  ></div>
+                  <div style={CornerShapeLeftTop} className=" size-20 rotate-180 "></div>
 
                   <motion.div
                     variants={{
@@ -104,10 +78,7 @@ export default async function Section3() {
                     }}
                     transition={{ duration: 0.2 }}
                   >
-                    <div
-                      style={CornerShapeRightBottom}
-                      className="size-20 rotate-180 absolute bottom-0 right-0"
-                    ></div>
+                    <div style={CornerShapeRightBottom} className="size-20 rotate-180 absolute bottom-0 right-0"></div>
                   </motion.div>
                 </motion.div>
               </motion.div>
