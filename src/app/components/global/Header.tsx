@@ -23,6 +23,12 @@ const links = [
     isActive: (p: string) => p.startsWith("/booktable"),
   },
   {
+    href: "/services/",
+    label: "Services",
+    isActive: (p: string) => p.startsWith("/services"),
+  },
+
+  {
     href: "/contact/",
     label: "Contact us",
     isActive: (p: string) => p.startsWith("/contact"),
@@ -43,18 +49,10 @@ export default function Header() {
         <article className=" flex justify-evenly col-[content] h-full place-items-center gap-8  ">
           <Logo />
 
-          <button
-            popoverTarget="popover"
-            className="@3xl:hidden cursor-pointer "
-          >
+          <button popoverTarget="popover" className="@3xl:hidden cursor-pointer ">
             <GiHamburgerMenu className="size-10" />
           </button>
-          <div
-            id="popover"
-            popover="auto"
-            onClick={(e) => e.currentTarget.hidePopover()}
-            className=" backdrop:bg-(--black)/70 bg-transparent w-screen h-screen open:text-center"
-          >
+          <div id="popover" popover="auto" onClick={(e) => e.currentTarget.hidePopover()} className=" backdrop:bg-(--black)/70 bg-transparent w-screen h-screen open:text-center">
             <button popoverTarget="popover" popoverTargetAction="hide">
               <FaX className="size-5 text-(--white:) absolute top-0 right-10 mt-4 cursor-pointer" />
             </button>
@@ -62,26 +60,17 @@ export default function Header() {
               <Link href={"/"}>Home</Link>
               <Link href={"/events"}>Events</Link>
               <Link href={"/booktable"}>Book Table</Link>
+              <Link href={"/services"}>Services</Link>
               <Link href={"/contact"}>Contact us</Link>
             </nav>
           </div>
 
-          <nav
-            className="hidden @3xl:flex justify-evenly place-items-center gap-10 uppercase "
-            onMouseLeave={() => setHovered(null)}
-          >
+          <nav className="hidden @3xl:flex justify-evenly place-items-center gap-10 uppercase " onMouseLeave={() => setHovered(null)}>
             {links.map((link) => {
               const active = link.isActive(currentPath);
               return (
-                <div
-                  key={link.href}
-                  className="relative text-[24px]"
-                  onMouseEnter={() => setHovered(link.href)}
-                >
-                  <RollingLink
-                    href={link.href}
-                    ariacurrent={active ? true : undefined}
-                  >
+                <div key={link.href} className="relative text-[24px]" onMouseEnter={() => setHovered(link.href)}>
+                  <RollingLink href={link.href} ariacurrent={active ? true : undefined}>
                     {link.label}
                   </RollingLink>
 
@@ -95,13 +84,7 @@ export default function Header() {
                         damping: 200,
                       }}
                     >
-                      <MotionImage
-                        src="/assets/bottom_line_slider/bottom_line2.png"
-                        width={200}
-                        height={100}
-                        alt="slider"
-                        className="absolute mx-auto "
-                      />
+                      <MotionImage src="/assets/bottom_line_slider/bottom_line2.png" width={200} height={100} alt="slider" className="absolute mx-auto " />
                     </motion.div>
                   )}
                 </div>

@@ -7,17 +7,21 @@ import Section5 from "./components/Section5/Section5";
 import NewsLetter from "./components/Newsletter/newsletter";
 import Section4 from "./components/Section4/Section4";
 import RecentBlogMobile from "./components/Recentblogmobile/RecentBlogMobile";
+import RedesignedSection1 from "./components/Section1/redesignedsection1";
+import Accordion from "./components/Section6/accordion";
 export default async function Home() {
   await new Promise((r) => setTimeout(r, 1000));
   return (
     <>
       <Hero />
-      <Section1 />
+       <RedesignedSection1 /> 
+      {/*  <Section1 />  */}
       <Section2 />
       <Section3 />
       <Section4 />
       <Section5  />
-      <Section6 />
+     {/*  <Section6 /> */}
+     <Accordion />
       <RecentBlogMobile />
       <NewsLetter />
     </>

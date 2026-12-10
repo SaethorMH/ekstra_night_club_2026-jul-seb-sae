@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
-const SpotlightButton = () => {
+export const SpotlightButton = ({title,href}:{title:string,href:string}) => {
   const btnRef = useRef<HTMLButtonElement>(null);
   const spanRef = useRef<HTMLSpanElement>(null);
 
@@ -42,7 +42,7 @@ const SpotlightButton = () => {
       className="group relative hover:cursor-pointer  px-2 py-2 w-40  text-white overflow-hidden max-w-xs bg-linear-to-r from-pink-500 via-pink-500 to-purple-500 border [border-image:linear-gradient(240deg,white,transparent_10%)_1] shadow-[0px_0px_5px_lavender]"
     >
       <span className="pointer-events-none relative z-10 uppercase ">
-        Book table
+      {title}
       </span>
       <span
         ref={spanRef}
@@ -55,12 +55,13 @@ const SpotlightButton = () => {
 
 type Props = {
   href: string;
+ 
 };
 
-const BookTableButton = ({ href }: Props) => {
+const BookTableButton = ({href}: Props) => {
   return (
     <Link href={href}>
-      <SpotlightButton />
+      <SpotlightButton title="Book table" href={href} />
     </Link>
   );
 };

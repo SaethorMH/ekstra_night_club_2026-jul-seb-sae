@@ -1,0 +1,45 @@
+.gallery{
+   display: grid;
+    gap: 2px;
+   grid-template-rows: repeat(2, 250px);
+grid-template-areas: 
+"a a a a b b b c c c c d d d"
+"e e e e f f f f f f g g g g"
+;
+ 
+}
+
+.gallery-grid:nth-child(1){
+grid-area: a;
+
+}
+
+.gallery-grid:nth-child(2){
+grid-area: b;
+
+}
+
+.gallery-grid:nth-child(3){
+grid-area: c;
+
+}
+
+.gallery-grid:nth-child(4){
+grid-area: d;
+
+}
+
+.gallery-grid:nth-child(5){
+grid-area: e;
+
+}
+
+.gallery-grid:nth-child(6){
+grid-area: f;
+
+}
+
+.gallery-grid:nth-child(7){
+grid-area: g;
+
+}
