@@ -5,42 +5,42 @@ import { InfoForms } from "../formSchema/valibotSchema";
 import { revalidatePath } from "next/cache";
 import { Reservation } from "../booktable/_components/tables";
 
-export async function Forms(formData: FormData) {
-  const name = formData.get("name");
-  const email = formData.get("email");
-  const table = formData.get("table");
-  const guests = formData.get("guests");
-  const date = formData.get("date");
-  const phone = formData.get("phone");
+// export async function Forms(formData: FormData) {
+//   const name = formData.get("name");
+//   const email = formData.get("email");
+//   const table = formData.get("table");
+//   const guests = formData.get("guests");
+//   const date = formData.get("date");
+//   const phone = formData.get("phone");
 
-  const validatedFields = v.safeParse(InfoForms, {
-    name,
-    email,
-    table,
-    guests,
-    date,
-    phone,
-  });
+//   const validatedFields = v.safeParse(InfoForms, {
+//     name,
+//     email,
+//     table,
+//     guests,
+//     date,
+//     phone,
+//   });
 
-  if (!validatedFields.success) {
-    return {
-      success: false,
-      message: "Check information is entered correctly",
-      fieldErrors:
-        v.flatten<typeof InfoForms>(validatedFields.issues).nested ?? {},
-    };
-  }
+//   if (!validatedFields.success) {
+//     return {
+//       success: false,
+//       message: "Check information is entered correctly",
+//       fieldErrors:
+//         v.flatten<typeof InfoForms>(validatedFields.issues).nested ?? {},
+//     };
+//   }
 
-  console.log("Booking approved", validatedFields.output);
+//   console.log("Booking approved", validatedFields.output);
 
-  return {
-    success: true,
-    message: "Your info is approved.",
-    fieldErrors: {},
-  };
-}
+//   return {
+//     success: true,
+//     message: "Your info is approved.",
+//     fieldErrors: {},
+//   };
+// }
 
-export default Forms;
+// export default Forms;
 
 export async function getAllEvents() {
   const response = await fetch(API_URL + "events");

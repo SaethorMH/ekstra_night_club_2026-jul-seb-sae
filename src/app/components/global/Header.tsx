@@ -18,6 +18,11 @@ const links = [
     isActive: (p: string) => p.startsWith("/events"),
   },
   {
+    href: "/aboutus/",
+    label: "About Us",
+    isActive: (p: string) => p.startsWith("/aboutus"),
+  },
+  {
     href: "/booktable/",
     label: "Book table",
     isActive: (p: string) => p.startsWith("/booktable"),
@@ -61,6 +66,7 @@ export default function Header() {
             <nav className="grid grid-cols-1 gap-7 mt-10 text-2xl cursor-pointer">
               <Link href={"/"}>Home</Link>
               <Link href={"/events"}>Events</Link>
+              <Link href={"/aboutus"}>About Us</Link>
               <Link href={"/booktable"}>Book Table</Link>
               <Link href={"/contact"}>Contact us</Link>
             </nav>
